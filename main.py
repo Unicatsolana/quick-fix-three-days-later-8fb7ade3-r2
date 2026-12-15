@@ -11,9 +11,15 @@ ENTRY_TEXT = (
 )
 
 
+def validate(text: str) -> None:
+    """Enforce the gate: UTF-8 text of 1-280 characters, exactly one line."""
+    assert 1 <= len(text) <= 280, "entry must be 1-280 characters"
+    assert text.strip(), "entry must not be only white space"
+    assert "\n" not in text and "\r" not in text, "entry must be one line"
+
+
 def main() -> None:
-    assert 1 <= len(ENTRY_TEXT) <= 280, "entry must be 1-280 characters"
-    assert "\n" not in ENTRY_TEXT and "\r" not in ENTRY_TEXT, "entry must be one line"
+    validate(ENTRY_TEXT)
     out_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/output")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY_TEXT + "\n", encoding="utf-8")
